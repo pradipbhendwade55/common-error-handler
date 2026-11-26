@@ -1,0 +1,1083 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+
+
+	<error-handler name="common-error-handler-framework"
+		doc:id="55caa91e-a2b3-4160-9231-845786dd5b31">
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="87a30c37-7236-43e8-89f8-3ad784a9c140" type="HTTP:BAD_REQUEST">
+			<ee:transform doc:name="vars"
+				doc:id="eea33c34-974f-4e26-aec9-739c76d966fd">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"400"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"VALIDATION_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="0f62077d-17db-4dca-9e29-0dc76a099f14"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="d10ec879-393d-4e67-8491-4162635f9112"
+			type="HTTP:UNSUPPORTED_MEDIA_TYPE">
+			<ee:transform doc:name="vars"
+				doc:id="07b0148a-5d4f-43c7-b907-577f595132ae">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"415"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"VALIDATION_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="263bf942-4449-492d-ac6d-f90ca19be2d6"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="6a6733d3-eac0-447d-b901-cf8a26614e73"
+			type="HTTP:UNAUTHORIZED">
+			<ee:transform doc:name="vars"
+				doc:id="f2727caa-b5ab-442c-8008-bfac1c87b0b2">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"401"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"AUTHENTICATION_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="a1852443-27f2-4125-8518-6ad1790c4da4"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="df266fdd-1ba8-4a4c-98fb-6113b9d5247d" type="HTTP:FORBIDDEN">
+			<ee:transform doc:name="vars"
+				doc:id="4c23d9da-735a-449e-878a-3d8f81a7215f">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"403"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"AUTHORIZATION_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="4b927676-614d-448f-ab55-185f368c7cfd"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="16a716c3-b110-43bc-9867-cadab931ebed"
+			type="HTTP:CONNECTIVITY">
+			<ee:transform doc:name="vars"
+				doc:id="689ab5bb-5b65-4903-97fd-f59f556b6fcd">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"503"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"SYSTEM_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="35d62484-bd65-49db-b520-28714a77cd07"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="f9deda24-ba24-4c86-9b3c-88c2439be512" type="HTTP:NOT_FOUND">
+			<ee:transform doc:name="vars"
+				doc:id="01893f49-7479-4ad2-95e1-d9fe7a27da76">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"404"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"RESOURCE_NOT_FOUND"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="153afa97-7cd7-473c-aec7-ed0fdd6998d9"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="92879e6e-d3cd-405c-947f-6e7294bb02be"
+			type="HTTP:METHOD_NOT_ALLOWED">
+			<ee:transform doc:name="vars"
+				doc:id="f08a184e-2339-487f-b2f5-d818d67d8b7c">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"405"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"METHOD_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="096e8854-5ac3-482b-a7b3-be5a5b7cc693"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="3cd92b92-cb07-48a0-b522-a7e2cfa9a676"
+			type="HTTP:NOT_ACCEPTABLE">
+			<ee:transform doc:name="vars"
+				doc:id="b652967d-63d4-416f-ab18-14cbe8d08ad0">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"406"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"CONTENT_NEGOTIATION_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="8fb7d3e3-bf65-4bd6-8a2b-79f5ad956440"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="e0829071-eb26-40e2-af9a-3acfc81b8f4b" type="HTTP:BAD_REQUEST">
+			<ee:transform doc:name="vars"
+				doc:id="b38b99d2-dbaa-410b-a186-720f34900394">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"400"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"VALIDATION_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="e6c16965-baf6-43cf-969e-165bf2d2b406"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="93188b7c-f5e2-4c39-ba73-07c97e28e6bd"
+			type="HTTP:TOO_MANY_REQUESTS">
+			<ee:transform doc:name="vars"
+				doc:id="65777a3d-6b09-4eab-959e-7057517e10ca">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"429"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"THROTTLING_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="8b401195-ddd6-44b5-b6d9-1a609cde1b49"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="1e0ab937-0780-4674-9dd9-0fd413bc9fa8" type="HTTP:TIMEOUT">
+			<ee:transform doc:name="vars"
+				doc:id="33679572-c929-4378-b34b-ac50a79d2a2f">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"504"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"TIMEOUT_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="b654883f-0aba-4ec1-8dcf-f4edbf079b99"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="3a66096a-5aaf-44d0-8ccf-e8c667adecdf" type="HTTP:BAD_GATEWAY">
+			<ee:transform doc:name="vars"
+				doc:id="1f94f237-b46e-4195-9a2c-71aa36096c39">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"502"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"TRANSPORT_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="c383239a-ce72-429e-b6f9-ceaa149d3b13"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="ffb24b4b-b8cf-4a49-a78c-f2347b6c7ec3"
+			type="APIKIT:BAD_REQUEST">
+			<ee:transform doc:name="vars"
+				doc:id="4bf86738-f8ca-4787-be56-0c0dc728536a">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"400"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"VALIDATION_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="d096a600-85c4-4a28-91ff-dce122af187a"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="8327bcc2-9b50-4c1a-9301-d27e7764666b" type="APIKIT:NOT_FOUND">
+			<ee:transform doc:name="vars"
+				doc:id="47a0a6f1-99d0-4fe0-b671-924fa9c37aa3">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"404"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"RESOURCE_NOT_FOUND"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="75881780-869f-4909-8009-33429d06cfe8"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="39d8ed6e-ee0b-4d89-81f7-bcc2f1c5c7ce"
+			type="APIKIT:METHOD_NOT_ALLOWED">
+			<ee:transform doc:name="vars"
+				doc:id="42f32f7a-83b1-41cf-9ecf-9ca98976504d">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"405"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"METHOD_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="ad1824b1-98e6-4957-a8dc-a5875b9cbe69"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="6a442c89-f9f9-4e6f-9573-fcfb70974d61"
+			type="APIKIT:NOT_IMPLEMENTED">
+			<ee:transform doc:name="vars"
+				doc:id="aa18a16f-2914-4e8a-be3c-2d8d9949e92a">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"501"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"SERVER_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="79652b9b-b841-4b96-8549-c609e6de42fc"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+
+
+
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="fd5d242d-fe8f-401c-9047-74bb7d66b500" type="DB:CONNECTIVITY">
+			<ee:transform doc:name="vars"
+				doc:id="0c36f54d-a183-4802-9320-2687a7910b1e">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"503"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"CONNECTIVITY_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="5b448deb-f32c-4cf6-b682-6e83dda536bb"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="a4ffb547-5ced-4133-a97b-c29df4baf4c1"
+			type="DB:RETRY_EXHAUSTED">
+			<ee:transform doc:name="vars"
+				doc:id="697394d7-17b2-4f10-b497-6a73295763a9">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"503"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"CONNECTIVITY_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="e16dd74b-a514-4dfc-9c85-6344b4428260"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="af0238e9-89ca-4d37-82e2-e50b021b5a35"
+			type="DB:QUERY_EXECUTION">
+			<ee:transform doc:name="vars"
+				doc:id="fe922b5c-929d-4e74-8a40-5cc9e6bf709f">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"500"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"DATA_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="1ff253e4-df71-407f-b11a-7536eaacc2b8"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="65db9142-ba7a-402f-ae74-636d6e85e276"
+			type="DB:BAD_SQL_SYNTAX">
+			<ee:transform doc:name="vars"
+				doc:id="27cf8478-9b9f-4233-b8a2-783b7d04db14">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"400"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"VALIDATION_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="65d4666e-7b06-4656-9c9f-696fd8fe0d91"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="76c66d60-d43b-45a1-88cc-4579c794a115"
+			type="DB:INVALID_CREDENTIALS">
+			<ee:transform doc:name="vars"
+				doc:id="e4a586de-9c68-46b9-b40f-317833515bbd">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"401"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"AUTHENTICATION_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="be488a88-8f83-46b0-b35b-6ace0e1ae894"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="b7da6d5b-ceae-46c5-85eb-2adb36abd976"
+			type="SALESFORCE:CONNECTIVITY">
+			<ee:transform doc:name="vars"
+				doc:id="5f793a17-ef69-49ed-a52e-092bd0b9807a">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"503"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"CONNECTIVITY_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="1c801db4-f2e1-4904-9c32-0c5eb9980d9e"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="653ca0b4-88a9-415f-b7f9-63f768e2d4dd"
+			type="SALESFORCE:TIMEOUT">
+			<ee:transform doc:name="vars"
+				doc:id="4745151e-6bb9-41c5-9bac-4f200978d710">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"504"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"TIMEOUT_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="876dec7e-d2c4-432c-8c73-db53ac6d5856"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+
+
+
+<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="779199cc-fc19-4014-b928-31735ef8724b"
+			type="SALESFORCE:LIMIT_EXCEEDED">
+			<ee:transform doc:name="vars"
+				doc:id="4272dea6-3214-4bac-9adf-248bd296c27d">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"429"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"THROTTLING_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="fa66fc0c-9445-492b-95ba-d8480213d4f3"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="d51cf5bf-486f-4d55-98d8-388c5c79cfb5"
+			type="SALESFORCE:INVALID_INPUT">
+			<ee:transform doc:name="vars"
+				doc:id="3c9cd97e-9161-47b9-9672-d97825cb3799">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"400"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"VALIDATION_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="b0fb2af4-56b4-41d6-a4a0-9d07bbcc02a9"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="faf3778c-ef15-4e6d-8e93-f75ac2017217"
+			type="SALESFORCE:NOT_FOUND">
+			<ee:transform doc:name="vars"
+				doc:id="2f7ad185-9986-465c-85d8-6786e589a293">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"404"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"VALIDATION_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="9d9e2f02-f2bb-4137-9900-0bad7b6a7f32"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="5428e032-19fc-47fe-ab9f-69b9488e3a16"
+			type="SFTP:CONNECTIVITY">
+			<ee:transform doc:name="vars"
+				doc:id="9a3790a7-3297-4272-a021-20b10a4757f8">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"503"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"CONNECTIVITY_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="081101c5-c1ca-4f3a-8222-16b95af216f6"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="8e193e8c-4764-43a6-8a9a-aae7373dc21b"
+			type="SFTP:CONNECTION_TIMEOUT">
+			<ee:transform doc:name="vars"
+				doc:id="6b900bfb-c871-4144-8457-4bd1e17e16e5">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"504"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"TIMEOUT_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="e5486d53-5896-402f-a648-de798c2cb8d2"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="e6950799-c0a5-456c-964a-7c36288f1f22"
+			type="SFTP:INVALID_CREDENTIALS">
+			<ee:transform doc:name="vars"
+				doc:id="2815b11d-2a37-462e-81ab-a7f40ef5fab1">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"401"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"AUTHENTICATION_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="ebad2d8a-74e1-4f72-9801-a729d1043d86"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="7a55f8dd-398d-42e0-8cc5-f7697e24c097"
+			type="SFTP:ILLEGAL_PATH">
+			<ee:transform doc:name="vars"
+				doc:id="80cb6cf5-323a-4a01-bdab-895877e25bfb">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"400"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"FILE_I/O_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="1caf9fdd-0c08-4365-830c-1a35438bc922"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="a56be7ff-1d5e-4ede-9d45-1caf3d39e628"
+			type="SFTP:FILE_ALREADY_EXISTS">
+			<ee:transform doc:name="vars"
+				doc:id="9347876a-11fb-47cb-8c27-e1cb39d376ed">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"409"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"WRITE_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="f737ab17-c87d-4bce-9aff-5770fd8df3d7"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="a828c4b0-7a1e-4388-9ace-71a45cd3f554"
+			type="SFTP:RETRY_EXHAUSTED">
+			<ee:transform doc:name="vars"
+				doc:id="9e1d2693-8695-4897-9ff4-4f748f3eca5c">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"403"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"CONNECTIVITY_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="3f2fde49-a983-43ce-87c2-ab90b3aa23a8"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="5df2979e-c891-4a0d-9917-8093f8ac67c7"
+			type="SFTP:FILE_DOESNT_EXIST">
+			<ee:transform doc:name="vars"
+				doc:id="b112ee8a-6dfc-4db6-85df-8b92f24f4dec">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"404"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"FILE_I/O__ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="19e57ea9-89c1-41cb-86cb-a00f58166a30"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="3b2d1688-8a75-4856-ad81-3d68d5303346" type="SALESFORCE:NOT_FOUND">
+			<ee:transform doc:name="vars" doc:id="7748e5de-9e8e-4477-a5f9-3b85fe024693">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"404"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"DATA_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference" doc:id="38a1e89e-b6aa-495b-b6c0-4a50fa357485" name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="6783081a-efc9-4687-984d-8e36ed1aa8b5" type="MCP:REQUEST_TIMEOUT">
+			<ee:transform doc:name="vars" doc:id="f832dcf6-fd9f-4b55-ada4-471639ca88e8">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"504"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"TIMEOUT_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference" doc:id="41619306-c436-460b-885a-0ba5e5d29b28" name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="01f7aee9-7f8f-4058-bb0d-527965359a76" type="MCP:INVALID_URI">
+			<ee:transform doc:name="vars" doc:id="c6b5de52-20cd-439e-aaaa-967fba94e159">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"400"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"VALIDATION_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference" doc:id="653853ee-3fc5-4300-ae19-b2dc022956af" name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="556f44c9-a4f1-47d0-b8c1-ab01ae151bd4" type="MCP:METHOD_NOT_FOUND">
+			<ee:transform doc:name="vars" doc:id="7a3d3110-9a5b-44e3-b021-ed98ced80e08">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"405"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"METHOD_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference" doc:id="6f4614d2-e26e-435e-89b8-174e031bbe18" name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="5f69c6b9-5b58-48d1-a517-61664bfa8b0e" type="MCP:INVALID_REQUEST">
+			<ee:transform doc:name="vars" doc:id="aafde9ea-6a3f-4b13-a855-0eb237152479">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"400"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"VALIDATION_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference" doc:id="83e5bc85-952e-4cd1-a7ae-ba6dc5c3f53a" name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="757f72e8-e69e-4911-b1ca-121d01ca4ea0" type="MCP:UNAUTHORIZED">
+			<ee:transform doc:name="vars" doc:id="954cead5-6dd2-4abf-b20e-1e06abcfcded">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"401"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"AUTHENTICATION_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference" doc:id="38cce3fb-052a-4941-81a5-f7a3d1d1007a" name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="512a69d2-b1aa-4737-a2e3-c6d85eff5ff3" type="MCP:CONNECTIVITY">
+			<ee:transform doc:name="vars" doc:id="adb4816a-354a-40fa-bb99-a6906c88d96e">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"503"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"CONNECTIVITY_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference" doc:id="37e2ddc4-29f0-4f49-9b66-854421214984" name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		
+		<on-error-propagate enableNotifications="true"
+			logException="true" doc:name="On Error Propagate"
+			doc:id="16de87ec-cfff-43e5-9c73-5b37cdfd2290" type="MULE:ANY">
+			<ee:transform doc:name="vars"
+				doc:id="8a3695dd-c6c3-42bb-a8f8-6ae77c55840d">
+				<ee:message />
+				<ee:variables>
+					<ee:set-variable variableName="httpStatusCode "><![CDATA[%dw 2.0
+output application/json
+---
+"500"]]></ee:set-variable>
+					<ee:set-variable variableName="transactionId"><![CDATA[%dw 2.0
+output application/json
+---
+attributes.header.'x-transaction-id' default uuid()]]></ee:set-variable>
+					<ee:set-variable variableName="category"><![CDATA[%dw 2.0
+output application/json
+---
+"SYSTEM_ERROR"]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<flow-ref doc:name="Flow Reference"
+				doc:id="efbc8e5f-ac4d-473a-83bc-ad3b92fdf6c8"
+				name="common-error-handler-framework_sub_Flow" />
+		</on-error-propagate>
+		
+		
+		
+	</error-handler>
+	<sub-flow name="common-error-handler-framework_sub_Flow"
+		doc:id="5144aefb-688a-4c0c-bede-e0aea037e060">
+		<ee:transform doc:name="Transform Message"
+			doc:id="ed093f2a-7644-4561-a85c-b4b2f9ab9d0d">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+  "transactionId": vars.transactionId, 
+  "correlationId": correlationId,
+  "time_stamp": now(),
+  "error":{
+  "category": vars.category,
+  "httpStatusCode": vars.httpStatusCode default "500",
+  "message": error.detailedDescription
+  }
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger"
+			doc:id="5b117dec-0137-466f-a9cb-7c504673ec4a" message="#[payload]" />
+	</sub-flow>
+</mule>

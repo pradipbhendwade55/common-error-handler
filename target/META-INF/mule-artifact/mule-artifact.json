@@ -1,0 +1,28 @@
+{
+  "configs": [
+    "common-error-handler-framework.xml"
+  ],
+  "secureProperties": [],
+  "supportedJavaVersions": [],
+  "redeploymentEnabled": true,
+  "name": "66fb695f-a418-47d3-9186-ca4432e3b0a8:common-error-handler-framework:1.0.1",
+  "minMuleVersion": "4.9.17",
+  "requiredProduct": "MULE_EE",
+  "classLoaderModelLoaderDescriptor": {
+    "id": "mule",
+    "attributes": {
+      "exportedPackages": [],
+      "exportedResources": [
+        "common-error-handler-framework.xml",
+        "log4j2.xml"
+      ]
+    }
+  },
+  "bundleDescriptorLoader": {
+    "id": "mule",
+    "attributes": {}
+  },
+  "javaSpecificationVersions": [
+    "17"
+  ]
+}

@@ -1,0 +1,30 @@
+Manifest-Version: 1.0
+Created-By: Maven JAR Plugin 3.5.0
+Java-Version: 17
+Build-Jdk-Spec: 17
+Specification-Title: HTTP Service EE Implementation
+Specification-Version: 1.15
+Specification-Vendor: MuleSoft, Inc.
+Implementation-Title: HTTP Service EE Implementation
+Implementation-Version: 1.15.0
+Implementation-Vendor: MuleSoft, Inc.
+Automatic-Module-Name: com.mulesoft.mule.service.http.ee
+Build-Date: 
+Build-Revision: 8033f4d4
+Description: Mule Runtime and Integration Platform
+Dev-List-Email: mule-esb@mulesoft.com
+Git-branch: 1.15.0
+Git-commit-id: 8033f4d4f598364888e80a5172af702bbe9eae60
+Git-commit-id-describe: 1.15.0-rc3-2-g8033f4d
+Git-commit-time: 2026-05-30T02:09:53+0000
+Git-remote-origin-url: https://github.com/mulesoft-emu/mule-http-ee-serv
+ ice.git
+Git-tags: 
+License: CPAL v1.0 http://www.mulesoft.com/CPAL/
+More-Info: For more information go to https://developer.mulesoft.com/
+Product-Url: https://developer.mulesoft.com/
+Recommended-Jdks: [17,18),[21,26)
+Support: Get commercial support: http://www.mulesoft.com/support
+Supported-Jdks: [17,26)
+Vendor-Url: http://www.mulesoft.com
+
